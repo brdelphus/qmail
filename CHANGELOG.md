@@ -1,5 +1,12 @@
 # ChangeLog
 
+- unreleased
+  - (docker) Built `vusaged` (vpopmail quota daemon) into the image — vpopmail's
+    `make install` only prints build instructions for it (target `vusage-msg`), so
+    it was never compiled and the runit service stayed disabled ("binary not found").
+    Dockerfile now compiles it from the `vusaged/` subdir (`libev-dev` in builder)
+    and installs `libev4` in the runtime stage for the `libev.so.4` soname.
+
 - Dec 4, 2026
   - Fix NULL pointer dereference when DKIMSIGN is unset in qmail-dkim (tx Bartos-Elekes Zsolt)
   - Makefile: grab vpopmail's inc_deps to avoid a compilation break at least on clang 22.1.6
