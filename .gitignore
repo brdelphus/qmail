@@ -216,3 +216,5 @@ helodnscheck
 
 # local kubectl cache (cluster hostnames)
 .kube/
+# local docker compose env (test credentials — never commit)
+docker/.env
